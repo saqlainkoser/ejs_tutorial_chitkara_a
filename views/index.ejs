@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>This is my EJS Tutorial</h1>
+
+    <h1>This is use of imported data</h1>
+    <p>Name :<%=data.name %></p>
+    <p>Email :<%=data.email %></p>
+
+    <h1>Partials</h1>
+    <%- include("../partial/header.ejs")  %>
+    <%- include("../partial/footer.ejs")  %>
+    
+    <%# This is comment  %>
+    <% console.log("Hello") %>
+
+
+    <h1>If Statement</h1>
+    <% if(data.name == "shaan") { %>
+    <p>Name is Shaan</p>
+    <% } %>
+
+
+    <% if(data.age > 17) { %>
+    <p>You are eligible to vote</p>
+    <% } %>
+
+    <h1>For loop</h1>
+    <% for(let i=0; i<10 ;i++) {%>
+    <p><%=i%></p>    
+    <%}%>
+
+    <h1>For Each Loop</h1>
+    <%Object.values(data).forEach(value=> { %>
+        <p><%=value %></p>
+    <% }) %>
+
+    <h1>Functions<h1>
+        <% function add(a,b){ %>
+            <%= a + b %>
+        <% } %>    
+        <%= add(1,2) %>
+
+</body>
+</html>
